@@ -30,14 +30,14 @@
             gap: 50px; /* 设置图片之间的间距 */
         }
 
-        /* 展示框：大圆角 + 白边 + 柔和阴影（参考随机포카页） */
+        /* 展示框：大圆角 + 浅灰色立体边框 + 柔和阴影（参考随机포카页） */
         .slideshow-container img {
             width: 300px;
             height: 300px;
             object-fit: cover;
             border-radius: 28px;
-            border: 6px solid #ffffff;
-            box-shadow: 0 12px 32px rgba(70, 97, 143, 0.35);
+            border: 8px ridge #dcdcdc;
+            box-shadow: 0 12px 32px rgba(70, 97, 143, 0.35), inset 0 0 0 2px #c6c6c6;
             background-color: #ffffff;
         }
 
@@ -217,6 +217,7 @@
         );
         var num = 0;
         var leftflag = true;  // 控制幻灯片是否播放
+        var leftRunning = false;  // 左边是否正在轮播（点过Start且未Stop）
 
         // 幻灯片切换的核心函数
         function leftSlideShow() {
@@ -235,6 +236,7 @@
         // 启动左边幻灯片的函数
         function startLeftSlideShow() {
             leftflag = true;  // 设置 leftflag 为 true，允许幻灯片播放
+            leftRunning = true;
             var element = document.getElementById("startleft");
             element.disabled = true;  // 禁用“开始”按钮，防止多次点击
             leftSlideShow();  // 启动幻灯片
@@ -245,6 +247,31 @@
             var element = document.getElementById("startleft");
             element.disabled = false;  // 启用“开始”按钮
             leftflag = false;  // 设置 leftflag 为 false，停止幻灯片
+            if (leftRunning) {
+                leftRunning = false;
+                avoidSamePerson("left");  // 左右不能停到同一个人
+            }
+        }
+
+        // 取图片文件名（即成员名），用于比较左右是否同一人
+        function memberName(src) {
+            return src.substring(src.lastIndexOf("/") + 1);
+        }
+
+        // 刚停下的一侧若与另一侧（已停稳）是同一个人，就顺延到下一张
+        function avoidSamePerson(side) {
+            var leftImg = document.getElementById("tdsvt");
+            var rightImg = document.getElementById("tdsvt1");
+            if (memberName(leftImg.src) !== memberName(rightImg.src)) {
+                return;  // 不是同一个人，不用处理
+            }
+            if (side === "left" && !rightRunning) {
+                leftImg.src = leftpic_src[num % leftpic_src.length];
+                num++;
+            } else if (side === "right" && !leftRunning) {
+                rightImg.src = rightpic_src[numRight % rightpic_src.length];
+                numRight++;
+            }
         }
 
         // 右边幻灯片的控制函数（与左边的类似）
@@ -257,6 +284,7 @@
         );
         var numRight = 0;
         var flag = true;  // 控制右边幻灯片是否播放
+        var rightRunning = false;  // 右边是否正在轮播
 
         function slideshow() {
             if (!flag) {
@@ -274,6 +302,7 @@
         // 启动右边幻灯片的函数
         function startRightSlideShow() {
             flag = true;  // 设置 flag 为 true，允许幻灯片播放
+            rightRunning = true;
             var element = document.getElementById("startright");
             element.disabled = true;  // 禁用“开始”按钮，防止多次点击
             slideshow();  // 启动幻灯片
@@ -284,6 +313,10 @@
             var element = document.getElementById("startright");
             element.disabled = false;  // 启用“开始”按钮
             flag = false;  // 设置 leftflag 为 false，停止幻灯片
+            if (rightRunning) {
+                rightRunning = false;
+                avoidSamePerson("right");  // 左右不能停到同一个人
+            }
         }
 
         // “许愿”文本的函数
