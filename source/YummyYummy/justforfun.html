@@ -2,86 +2,96 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SVT-吃点好的</title>
     <style>
         body {
             display: flex;
             justify-content: center;  /* 水平居中 */
             align-items: center;      /* 垂直居中 */
-            height: 100vh;            /* 设置body的高度为视口高度 */
+            min-height: 100vh;        /* 设置body的高度为视口高度 */
             margin: 0;                /* 去除默认边距 */
+            padding: 24px 0;
+            box-sizing: border-box;
             text-align: center;       /* 使所有文本居中 */
             flex-direction: column;   /* 确保内容垂直排列 */
-            background-image: url("./prof/background-dark.png");
+            /* SEVENTEEN应援色：Rose Quartz粉底 + Serenity蓝波点 */
+            background-color: #F7CAC9;
+            background-image: radial-gradient(circle, rgba(146, 168, 209, 0.55) 3px, transparent 4px);
+            background-size: 44px 44px;
+            color: #46618F;
+            font-family: "Hiragino Maru Gothic ProN", "PingFang SC", "Microsoft YaHei", sans-serif;
         }
 
         .slideshow-container {
             display: flex; /* 使用 Flexbox 布局 */
             justify-content: center; /* 将内容水平居中 */
-            align-items: center; /* 将内容垂直居中 */
+            align-items: flex-start; /* 顶部对齐 */
             gap: 50px; /* 设置图片之间的间距 */
         }
 
-        /* 设置幻灯片图片的样式 */
+        /* 展示框：大圆角 + 白边 + 柔和阴影（参考随机포카页） */
         .slideshow-container img {
             width: 300px;
             height: 300px;
+            object-fit: cover;
+            border-radius: 28px;
+            border: 6px solid #ffffff;
+            box-shadow: 0 12px 32px rgba(70, 97, 143, 0.35);
+            background-color: #ffffff;
         }
-
-        /* 按钮的样式 
-        .btn {
-            position: relative;
-            min-width: 160px;
-            background: transparent;
-            border: none;
-            border-radius: 50px;
-            font-size: 1rem;
-            font-weight: bold;
-            text-align: center;
-            text-decoration: none;
-            text-transform: uppercase;
-            padding: 10px 20px;
-        }
-        .btn span {
-            color: #006400;
-            mix-blend-mode: difference;
-        }
-        .btn:before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 52px;
-            height: 100%;
-            border-radius: 50px;
-            background: #F7CACA;
-            transition: all 0.85s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-        }
-        .btn:hover:before {
-            background: #F7CACA;
-            width: 100%;
-        }
-            */
-
-        input {
-            outline-style: none;
-            border: 3px;
-            border-radius: 15px;
-            padding: 10px;
-            font-size: 16px;
-            
-        }
-            
 
         /* 为左右两边幻灯片的标题添加样式 */
         .slideshow-container h2 {
             font-size: 24px;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
+            color: #46618F;
+        }
+
+        /* 圆角胶囊按钮 */
+        .pill {
+            border-radius: 999px;
+            border: 3px solid #ffffff;
+            padding: 10px 30px;
+            margin-top: 14px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(70, 97, 143, 0.30);
+            transition: transform ease-in 0.1s, box-shadow ease-in 0.25s;
+        }
+        .pill:active {
+            transform: scale(0.94);
+        }
+        .pill:disabled {
+            opacity: 0.55;
+            cursor: default;
+        }
+        .pill-start {
+            background-color: #92A8D1; /* Serenity蓝 */
+            color: #ffffff;
+        }
+        .pill-stop {
+            background-color: #ffffff;
+            color: #46618F;
+        }
+
+        /* 许愿输入框：圆角胶囊 */
+        input {
+            outline-style: none;
+            border: 3px solid #ffffff;
+            border-radius: 999px;
+            padding: 12px 22px;
+            font-size: 16px;
+            background-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 14px rgba(70, 97, 143, 0.25);
+            color: #46618F;
+            min-width: 260px;
         }
 
         /* 使按钮与输入框在页面中居中 */
         .wish-container {
-            margin-top: 20px;
+            margin-top: 28px;
             display: flex;
             flex-direction: column;
             align-items: center; /* 垂直居中对齐 */
@@ -90,6 +100,7 @@
 
         h1 {
             margin-bottom: 20px;
+            color: #46618F;
         }
 
 
@@ -99,18 +110,19 @@
     display: inline-block;
     position: relative;
     min-width: 200px;
-    border: none;
-    border-radius: 4px;
-    background-color: #F7CACA;
+    border: 3px solid #ffffff;
+    border-radius: 999px;
+    background-color: #92A8D1;
     color: #fff;
     font-size: 1rem;
     font-weight: bold;
     text-align: center;
     text-decoration: none;
     text-transform: uppercase;
-    box-shadow: 0 2px 25px rgba(216, 216, 216, 0.5);
+    box-shadow: 0 4px 18px rgba(70, 97, 143, 0.35);
     transition: transform ease-in 0.1s, box-shadow ease-in 0.25s;
-    padding: 10px 20px;
+    padding: 12px 20px;
+    cursor: pointer;
 }
 .btn:before,
 .btn:after {
@@ -127,19 +139,19 @@
 .btn:before {
     display: none;
     top: -75%;
-    background-image: radial-gradient(circle, #F7CACA 20%, transparent 20%), radial-gradient(circle, transparent 20%, #F7CACA 20%, transparent 30%), radial-gradient(circle, #F7CACA 20%, transparent 20%), radial-gradient(circle, #F7CACA 20%, transparent 20%), radial-gradient(circle, transparent 10%, #F7CACA 15%, transparent 20%), radial-gradient(circle, #F7CACA 20%, transparent 20%), radial-gradient(circle, #F7CACA 20%, transparent 20%), radial-gradient(circle, #F7CACA 20%, transparent 20%), radial-gradient(circle, #F7CACA 20%, transparent 20%);
+    background-image: radial-gradient(circle, #92A8D1 20%, transparent 20%), radial-gradient(circle, transparent 20%, #92A8D1 20%, transparent 30%), radial-gradient(circle, #92A8D1 20%, transparent 20%), radial-gradient(circle, #92A8D1 20%, transparent 20%), radial-gradient(circle, transparent 10%, #92A8D1 15%, transparent 20%), radial-gradient(circle, #92A8D1 20%, transparent 20%), radial-gradient(circle, #92A8D1 20%, transparent 20%), radial-gradient(circle, #92A8D1 20%, transparent 20%), radial-gradient(circle, #92A8D1 20%, transparent 20%);
     background-size: 10% 10%, 20% 20%, 15% 15%, 20% 20%, 18% 18%, 10% 10%, 15% 15%, 10% 10%, 18% 18%;
 }
 .btn:after {
     display: none;
     bottom: -75%;
-    background-image: radial-gradient(circle, #F7CACA 20%, transparent 20%), radial-gradient(circle, #F7CACA 20%, transparent 20%), radial-gradient(circle, transparent 10%, #F7CACA 15%, transparent 20%), radial-gradient(circle, #F7CACA 20%, transparent 20%), radial-gradient(circle, #F7CACA 20%, transparent 20%), radial-gradient(circle, #F7CACA 20%, transparent 20%), radial-gradient(circle, #F7CACA 20%, transparent 20%);
+    background-image: radial-gradient(circle, #92A8D1 20%, transparent 20%), radial-gradient(circle, #92A8D1 20%, transparent 20%), radial-gradient(circle, transparent 10%, #92A8D1 15%, transparent 20%), radial-gradient(circle, #92A8D1 20%, transparent 20%), radial-gradient(circle, #92A8D1 20%, transparent 20%), radial-gradient(circle, #92A8D1 20%, transparent 20%), radial-gradient(circle, #92A8D1 20%, transparent 20%);
     background-size: 15% 15%, 20% 20%, 18% 18%, 20% 20%, 15% 15%, 10% 10%, 20% 20%;
 }
 .btn:active {
     transform: scale(0.9);
-    background-color: #F7CACA;
-    box-shadow: 0 2px 25px rgba(255, 0, 130, 0.2);
+    background-color: #92A8D1;
+    box-shadow: 0 2px 25px rgba(70, 97, 143, 0.3);
 }
 .btn:active:before {
     display: block;
@@ -173,6 +185,26 @@
         background-size: 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%;
     }
 }
+
+        /* 手机适配：两张图并排时按屏幕宽度收缩 */
+        @media (max-width: 720px) {
+            .slideshow-container {
+                gap: 16px;
+            }
+            .slideshow-container img {
+                width: 42vw;
+                height: 42vw;
+                border-radius: 20px;
+                border-width: 4px;
+            }
+            .pill {
+                padding: 8px 22px;
+            }
+            input {
+                min-width: 0;
+                width: 70vw;
+            }
+        }
     </style>
 
     <script>
@@ -251,7 +283,7 @@
         function stopRightSlideShow() {
             var element = document.getElementById("startright");
             element.disabled = false;  // 启用“开始”按钮
-            flag = false;  // 设置 flag 为 false，停止幻灯片
+            flag = false;  // 设置 leftflag 为 false，停止幻灯片
         }
 
         // “许愿”文本的函数
@@ -291,8 +323,8 @@
             <h2>Left</h2>
             <img id="tdsvt" src="./prof/scoups.jpg" />
             <br />
-            <button id="startleft" onclick="startLeftSlideShow()">Start</button>
-            <button onclick="stopLeftSlideShow()">Stop</button>
+            <button id="startleft" class="pill pill-start" onclick="startLeftSlideShow()">Start</button>
+            <button class="pill pill-stop" onclick="stopLeftSlideShow()">Stop</button>
         </div>
 
         <!-- 右边幻灯片 -->
@@ -300,8 +332,8 @@
             <h2>Right</h2>
             <img id="tdsvt1" src="./prof/scoups.jpg" />
             <br />
-            <button id="startright" onclick="startRightSlideShow()">Start</button>
-            <button onclick="stopRightSlideShow()">Stop</button>
+            <button id="startright" class="pill pill-start" onclick="startRightSlideShow()">Start</button>
+            <button class="pill pill-stop" onclick="stopRightSlideShow()">Stop</button>
         </div>
     </div>
 
@@ -314,7 +346,7 @@
     </div>
 
     <dr/>
-    <font style="color: cornflowerblue; font-size: larger; margin-bottom: auto; ">今天决定吃这个！</font>
+    <font style="color: #46618F; font-size: larger; margin-bottom: auto; ">今天决定吃这个！</font>
 
 </body>
 </html>
