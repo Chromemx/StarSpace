@@ -17,8 +17,14 @@
             flex-direction: column;   /* 确保内容垂直排列 */
             /* SEVENTEEN应援色：Rose Quartz粉底 + Serenity蓝波点 */
             background-color: #F7CAC9;
-            background-image: radial-gradient(circle, rgba(146, 168, 209, 0.55) 3px, transparent 4px);
-            background-size: 44px 44px;
+            /* 波点：四层大小/间距/偏移各不相同，斜向错落，看起来无规律 */
+            background-image:
+                radial-gradient(circle, rgba(146, 168, 209, 0.55) 3px, transparent 4.5px),
+                radial-gradient(circle, rgba(146, 168, 209, 0.45) 2px, transparent 3.5px),
+                radial-gradient(circle, rgba(146, 168, 209, 0.50) 4px, transparent 5.5px),
+                radial-gradient(circle, rgba(146, 168, 209, 0.40) 2.5px, transparent 4px);
+            background-size: 137px 137px, 89px 89px, 173px 173px, 211px 211px;
+            background-position: 0 0, 37px 61px, 83px 19px, 120px 140px;
             color: #46618F;
             font-family: "Hiragino Maru Gothic ProN", "PingFang SC", "Microsoft YaHei", sans-serif;
         }
